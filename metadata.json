@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady 4.0",
+  "description": "Turn informal client project requests into evidence-linked requirement analyses, 12-section project briefs, and prioritised client questions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

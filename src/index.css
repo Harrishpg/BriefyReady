@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand Blue Scale (50–900) */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+
+  /* Teal Scale (50–800) */
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+
+  /* Back-compat aliases */
+  --color-teal-accent-50: #ecfdf5;
+  --color-teal-accent-100: #d1fae5;
+  --color-teal-accent-700: #0f766e;
+  --color-teal-accent-800: #115e59;
+
+  /* Surface Tokens */
+  --color-surface-page: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-surface-muted: #f1f5f9;
+  --color-border-default: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Ink (Typography) Tokens */
+  --color-ink-primary: #0f172a;
+  --color-ink-body: #334155;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+  --color-ink-disabled: #94a3b8;
+  --color-neutral-text: #0f172a;
+  --color-muted-text: #475569;
+
+  /* Semantic Status Tokens */
+  --color-status-success: #15803d;
+  --color-status-success-soft: #f0fdf4;
+  --color-status-success-border: #bbf7d0;
+  --color-status-warning: #b45309;
+  --color-status-warning-soft: #fffbeb;
+  --color-status-warning-border: #fde68a;
+  --color-status-danger: #b91c1c;
+  --color-status-danger-soft: #fef2f2;
+  --color-status-danger-border: #fecaca;
+  --color-status-info: #0369a1;
+  --color-status-info-soft: #f0f9ff;
+  --color-status-info-border: #bae6fd;
+
+  /* Evidence Category Tokens */
+  --color-evidence-confirmed: #047857;
+  --color-evidence-confirmed-soft: #ecfdf5;
+  --color-evidence-confirmed-border: #a7f3d0;
+  --color-evidence-unclear: #b45309;
+  --color-evidence-unclear-soft: #fffbeb;
+  --color-evidence-unclear-border: #fde68a;
+  --color-evidence-missing: #4338ca;
+  --color-evidence-missing-soft: #eef2ff;
+  --color-evidence-missing-border: #c7d2fe;
+  --color-evidence-conflict: #b91c1c;
+  --color-evidence-conflict-soft: #fef2f2;
+  --color-evidence-conflict-border: #fecaca;
+  --color-evidence-risk: #7e22ce;
+  --color-evidence-risk-soft: #faf5ff;
+  --color-evidence-risk-border: #e9d5ff;
+
+  --radius-card: 16px;
+  --radius-btn: 10px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  ::selection {
+    background-color: #dbeafe;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: #0f172a;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #dbeafe;
+  }
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+}
+
+.accent-rule {
+  height: 4px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #0f766e 100%);
+}
+
+/* Quote highlighting following the Professional Colour System */
+.quote-mark-inactive {
+  background-color: #fef3c7;
+  color: #78350f;
+  text-decoration: underline;
+  text-decoration-color: #d97706;
+  text-decoration-thickness: 2px;
+  text-decoration-style: solid;
+  text-underline-offset: 3px;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.quote-mark-active {
+  background-color: #fde68a;
+  color: #78350f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #b45309;
+  text-decoration-thickness: 2px;
+  text-decoration-style: solid;
+  text-underline-offset: 3px;
+  outline: 2px solid #b45309;
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .quote-mark-inactive,
+  .quote-mark-active {
+    forced-color-adjust: none;
+    outline: 2px solid Highlight;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
